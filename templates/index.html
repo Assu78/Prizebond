@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <div class="bg-light p-3 rounded mb-4">
+        <h2>🏆 {{ _("Home - Check Your Prize Bond") }}</h2>
+        <p>{{ _("Upload your bond numbers and enter a prize bond result link to see if you have won!") }}</p>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data" class="mb-4">
+        <div class="mb-3">
+            <label class="form-label">{{ _("Upload Your Bond List (.txt or .xlsx)") }}</label>
+            <input type="file" name="file" class="form-control">
+            {% if error_file %}<p class="error">{{ error_file }}</p>{% endif %}
+        </div>
+        <div class="mb-3">
+            <label class="form-label">{{ _("Enter Prize Bond Result Link") }}</label>
+            <input type="text" name="url" class="form-control" value="{{ request.form.url }}">
+            {% if error_url %}<p class="error">{{ error_url }}</p>{% endif %}
+        </div>
+        <button type="submit" class="btn btn-success w-100">{{ _("Check Numbers ✅") }}</button>
+    </form>
+
+    {% if matched_numbers %}
+        <div class="alert alert-success text-center celebrate">
+    <div class="celebrate-title">
+        {{ _("🎉 You have won the following bond numbers: 🎉") }}
+    </div>
+    <span class="highlight">{{ ', '.join(matched_numbers) }}</span>
+
+    <!-- Rockets -->
+    {% for i in range(5) %}
+        <span class="rocket" style="--i:{{ i }};"></span>
+    {% endfor %}
+
+    <!-- Firework/confetti particles for center, left, right -->
+    {% for i in range(30) %}
+        <span class="confetti center" style="--i:{{ i }};"></span>
+        <span class="confetti left" style="--i:{{ i }};"></span>
+        <span class="confetti right" style="--i:{{ i }};"></span>
+
+        <!-- Explosion sparks -->
+        <span class="explosion center" style="--i:{{ i }};"></span>
+        <span class="explosion left" style="--i:{{ i }};"></span>
+        <span class="explosion right" style="--i:{{ i }};"></span>
+    {% endfor %}
+
+    <!-- Spark layers for realism -->
+    <span class="spark-layer layer1"></span>
+    <span class="spark-layer layer2"></span>
+    <span class="spark-layer layer3"></span>
+    <span class="spark-layer layer-left"></span>
+    <span class="spark-layer layer-right"></span>
+</div>
+
+    {% elif request.method == 'POST' and not matched_numbers and not error_file and not error_url %}
+        <div class="alert alert-warning text-center no-match">
+            {{ _("😔 No matches found this time. Good luck next time!") }}
+        </div>
+    {% endif %}
+
+    {% if first_prize or second_prize or third_prize %}
+        <h4 class="mt-5 text-primary">🏆 {{ _("First Prize:") }}</h4>
+        <p>{{ ', '.join(first_prize) if first_prize else _("No data found") }}</p>
+
+        <h4 class="mt-4 text-success">🥈 {{ _("Second Prize:") }}</h4>
+        <p>{{ ', '.join(second_prize) if second_prize else _("No data found") }}</p>
+
+        <h4 class="mt-4 text-warning">🥉 {{ _("Third Prize:") }}</h4>
+        <div style="max-height:200px;overflow-y:auto; border:1px solid #ccc; padding:10px; background:white;">
+            {{ ', '.join(third_prize) if third_prize else _("No data found") }}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

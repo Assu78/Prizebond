@@ -1,0 +1,6 @@
+Flask
+gunicorn
+pandas
+openpyxl
+beautifulsoup4
+requests

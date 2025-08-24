@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2 class="text-primary">{{ _("Find Your Prize Bond") }}</h2>
+  <p>{{ _("Enter your 6-digit bond number(s) below and select the prize bond series. We will check the latest draws for matches.") }}</p>
+
+  <form method="POST" class="mb-3">
+    <div class="mb-3">
+      <label class="form-label">{{ _("Enter Bond Numbers (comma or space separated):") }}</label>
+      <input type="text" name="bond_numbers" class="form-control" placeholder="{{ _('e.g. 123456, 234567') }}" value="{{ request.form.get('bond_numbers', '') }}">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">{{ _("Select Prize Bond Series:") }}</label>
+      <select name="series" class="form-select">
+        <option value="">{{ _("-- Select Series --") }}</option>
+        {% for key, val in series_dict.items() %}
+          <option value="{{ val }}" {% if request.form.get('series') == val %}selected{% endif %}>{{ _(key) }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">{{ _("Check Bond") }}</button>
+  </form>
+
+  {% if error_message %}
+    <div class="alert alert-danger">{{ error_message }}</div>
+  {% endif %}
+
+  {% if draws_checked %}
+    <p class="text-muted"><em>{{ _("Checked %(n)d draw(s) for matches.", n=draws_checked) }}</em></p>
+  {% endif %}
+
+  {% if result_data %}
+    <h4 class="mt-4 text-success">🎉 {{ _("Matches Found!") }}</h4>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>{{ _("Bond Number") }}</th>
+          <th>{{ _("Date") }}</th>
+          <th>{{ _("City") }}</th>
+          <th>{{ _("Result Page") }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in result_data %}
+          <tr>
+            <td><strong>{{ r.number }}</strong></td>
+            <td>{{ r.date }}</td>
+            <td>{{ r.city }}</td>
+            <td><a href="{{ r.link }}" target="_blank">{{ _("View Result") }}</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endblock %}

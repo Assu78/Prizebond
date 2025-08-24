@@ -1,0 +1,200 @@
+# Urdu translations for PROJECT.
+# Copyright (C) 2025 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2025-08-17 20:13+0300\n"
+"PO-Revision-Date: 2025-08-17 20:14+0300\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: ur\n"
+"Language-Team: ur <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: app.py:59
+#, python-format
+msgid "❌ Could not retrieve data from %(url)s (HTTP %(code)s)"
+msgstr "❌ %(url)s سے ڈیٹا حاصل نہیں ہو سکا (HTTP %(code)s)"
+
+#: app.py:89
+msgid "❌ Unsupported website. Please use one of the listed sources."
+msgstr "❌ غیر معاون ویب سائٹ۔ براہِ کرم درج شدہ ذرائع میں سے کوئی استعمال کریں۔"
+
+#: app.py:92
+msgid "⚠ No prize bond numbers found. The website may not be updated yet."
+msgstr "⚠ پرائز بانڈ نمبر نہیں ملے۔ ویب سائٹ ابھی اپ ڈیٹ نہیں ہوئی ہو سکتی۔"
+
+#: app.py:97
+msgid "❌ Could not connect to the website. Please check the link."
+msgstr "❌ ویب سائٹ سے رابطہ نہیں ہو سکا۔ براہِ کرم لنک چیک کریں۔"
+
+#: app.py:99
+#, python-format
+msgid "⚠ Error parsing numbers: %(msg)s"
+msgstr "⚠ نمبرز پڑھنے میں خرابی: %(msg)s"
+
+#: app.py:114
+msgid "Please provide a valid prize bond result link."
+msgstr "براہِ کرم درست پرائز بانڈ رزلٹ لنک فراہم کریں۔"
+
+#: app.py:120
+msgid "Please upload a .txt or .xlsx file containing your bond numbers."
+msgstr "براہِ کرم .txt یا .xlsx فائل اپلوڈ کریں جس میں آپ کے بانڈ نمبر ہوں۔"
+
+#: app.py:129
+msgid "Only .txt or .xlsx files are allowed."
+msgstr "صرف .txt یا .xlsx فائلیں قابل قبول ہیں۔"
+
+#: app.py:131
+msgid "Could not read the uploaded file. Please check the format."
+msgstr "اپلوڈ شدہ فائل نہیں پڑھی جا سکی۔ براہِ کرم فارمیٹ چیک کریں۔"
+
+#: app.py:214
+msgid "Unknown Date"
+msgstr "نامعلوم تاریخ"
+
+#: app.py:247
+msgid "Unknown City"
+msgstr "نامعلوم شہر"
+
+#: app.py:268
+msgid "⚠️ Please enter at least one 6-digit bond number."
+msgstr "⚠️ براہِ کرم کم از کم ایک 6 ہندسوں کا بانڈ نمبر درج کریں۔"
+
+#: app.py:270
+msgid "⚠️ Please select a prize bond series."
+msgstr "⚠️ براہِ کرم پرائز بانڈ سیریز منتخب کریں۔"
+
+#: app.py:275
+msgid "⚠️ All bond numbers must be 6 digits."
+msgstr "⚠️ تمام بانڈ نمبرز 6 ہندسوں کے ہونے چاہئیں۔"
+
+#: app.py:293
+#, python-format
+msgid "❌ No matches found in the latest %(n)d draws."
+msgstr "❌ تازہ ترین %(n)d ڈراز میں کوئی مماثلت نہیں ملی۔"
+
+#: app.py:296
+#, python-format
+msgid "⚠️ Unexpected error: %(msg)s"
+msgstr "⚠️ غیر متوقع خرابی: %(msg)s"
+
+#: templates/base.html:5 templates/base.html:27 templates/base.html:45
+msgid "Prize Bond Checker"
+msgstr "پرائز بانڈ چیکر"
+
+#: templates/base.html:30
+msgid "Home"
+msgstr "ہوم"
+
+#: templates/base.html:31
+msgid "Find Bond"
+msgstr "بانڈ تلاش کریں"
+
+#: templates/find.html:3
+msgid "Find Your Prize Bond"
+msgstr "اپنا پرائز بانڈ تلاش کریں"
+
+#: templates/find.html:4
+msgid "Enter your 6-digit bond number(s) below and select the prize bond series. We will check the latest draws for matches."
+msgstr "اپنا 6 ہندسوں کا بانڈ نمبر درج کریں اور سیریز منتخب کریں۔ ہم تازہ ڈراز میں مماثلت چیک کریں گے۔"
+
+#: templates/find.html:8
+msgid "Enter Bond Numbers (comma or space separated):"
+msgstr "بانڈ نمبرز درج کریں (کوما یا اسپیس کے ساتھ علیحدہ کریں):"
+
+#: templates/find.html:9
+msgid "e.g. 123456, 234567"
+msgstr "مثلاً 123456، 234567"
+
+#: templates/find.html:13
+msgid "Select Prize Bond Series:"
+msgstr "پرائز بانڈ سیریز منتخب کریں:"
+
+#: templates/find.html:15
+msgid "-- Select Series --"
+msgstr "-- سیریز منتخب کریں --"
+
+#: templates/find.html:22
+msgid "Check Bond"
+msgstr "بانڈ چیک کریں"
+
+#: templates/find.html:30
+#, python-format
+msgid "Checked %(n)d draw(s) for matches."
+msgstr "%(n)d ڈراز میں مماثلت چیک کی گئی۔"
+
+#: templates/find.html:34
+msgid "Matches Found!"
+msgstr "مماثلتیں مل گئیں!"
+
+#: templates/find.html:38
+msgid "Bond Number"
+msgstr "بانڈ نمبر"
+
+#: templates/find.html:39
+msgid "Date"
+msgstr "تاریخ"
+
+#: templates/find.html:40
+msgid "City"
+msgstr "شہر"
+
+#: templates/find.html:41
+msgid "Result Page"
+msgstr "نتائج صفحہ"
+
+#: templates/find.html:50
+msgid "View Result"
+msgstr "نتیجہ دیکھیں"
+
+#: templates/index.html:5
+msgid "Home - Check Your Prize Bond"
+msgstr "ہوم - اپنا پرائز بانڈ چیک کریں"
+
+#: templates/index.html:6
+msgid "Upload your bond numbers and enter a prize bond result link to see if you have won!"
+msgstr "اپنے بانڈ نمبرز اپلوڈ کریں اور پرائز بانڈ رزلٹ لنک درج کریں تاکہ معلوم ہو کہ آپ جیتے ہیں یا نہیں!"
+
+#: templates/index.html:11
+msgid "Upload Your Bond List (.txt or .xlsx)"
+msgstr "اپنی بانڈ لسٹ اپلوڈ کریں (.txt یا .xlsx)"
+
+#: templates/index.html:16
+msgid "Enter Prize Bond Result Link"
+msgstr "پرائز بانڈ رزلٹ لنک درج کریں"
+
+#: templates/index.html:20
+msgid "Check Numbers ✅"
+msgstr "نمبرز چیک کریں ✅"
+
+#: templates/index.html:25
+msgid "🎉 You have won the following bond numbers: 🎉"
+msgstr "🎉 آپ کے درج ذیل بانڈ نمبرز کامیاب ہوئے ہیں: 🎉"
+
+#: templates/index.html:30
+msgid "😔 No matches found this time. Good luck next time!"
+msgstr "اس بار کوئی مماثلت نہیں ملی۔ اگلی بار کے لیے نیک خواہشات!"
+
+#: templates/index.html:35
+msgid "First Prize:"
+msgstr "پہلی انعامی رقم:"
+
+#: templates/index.html:36 templates/index.html:39 templates/index.html:43
+msgid "No data found"
+msgstr "کوئی ڈیٹا نہیں ملا"
+
+#: templates/index.html:38
+msgid "Second Prize:"
+msgstr "دوسری انعامی رقم:"
+
+#: templates/index.html:41
+msgid "Third Prize:"
+msgstr "تیسری انعامی رقم:"

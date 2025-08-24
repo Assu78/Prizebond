@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="{{ current_locale or 'en' }}">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ _("Prize Bond Checker") }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Urdu font only -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <!-- PWA / icons -->
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='icons/icon-192.png') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
+  <meta name="theme-color" content="#0d6efd">
+
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand" href="/">💰 {{ _("Prize Bond Checker") }}</a>
+      <div class="ms-auto d-flex gap-2">
+        <a class="nav-link text-white" href="/">{{ _("Home") }}</a>
+        <a class="nav-link text-white" href="/find">{{ _("Find Bond") }}</a>
+        <!-- Language switch -->
+        <a class="btn btn-sm btn-light" href="{{ url_for('set_lang', lang='en') }}">English</a>
+        <a class="btn btn-sm btn-light" href="{{ url_for('set_lang', lang='ur') }}">اردو</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main content container (flex grows to push footer) -->
+  <div class="container mb-5" dir="{{ 'rtl' if (current_locale or 'en').startswith('ur') else 'ltr' }}">
+    {% block content %}{% endblock %}
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 {{ _("Prize Bond Checker") }} | Email: asad-ijaz1@hotmail.com | WhatsApp: +358442317917</p>
+  </footer>
+
+  <!-- Bootstrap JS bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

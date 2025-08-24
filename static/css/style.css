@@ -1,0 +1,255 @@
+/* Existing styles */
+body { 
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; 
+}
+
+.celebration-card { 
+  background: linear-gradient(135deg,#eafaf1,#ffffff); 
+  border-radius: 12px; 
+}
+
+.small-box { 
+  background: #fafafa; 
+  padding: 10px; 
+  border-radius: 6px; 
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.03); 
+  font-family: monospace; 
+  white-space: pre-line; 
+}
+
+/* -------------------- FIX FOR FOOTER -------------------- */
+
+/* Make page take full height and flex layout */
+html, body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  margin: 0; /* Ensure no default margins */
+}
+
+/* Main content container should grow to push footer down */
+.container.mb-5 {
+  flex: 1;
+}
+
+/* Footer style */
+footer { 
+  margin-top: 40px; 
+  background: #343a40; 
+  color: #fff; 
+  padding: 15px 0; 
+  text-align: center;
+  width: 100%;
+}
+
+/* -------------------- URDU FONT SUPPORT -------------------- */
+
+
+/* Import Jameel Noori Nastaleeq */
+@font-face {
+  font-family: "JameelNooriNastaleeq";
+  src: url("../fonts/JameelNooriNastaleeq.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* RTL layout (Urdu) */
+[dir="rtl"] {
+  font-family: "JameelNooriNastaleeq", "Noto Naskh Arabic", serif;
+  direction: rtl;
+  text-align: right;
+  font-size: 1.1rem; /* Nastaleeq looks better slightly larger */
+  line-height: 1.9;
+}
+#3f4943
+
+/*Winning numner style*/
+
+/* Celebration alert container */
+/* Celebration alert container */
+.celebrate {
+    animation: popIn 0.8s ease forwards;
+    background: linear-gradient(135deg, #d4edda, #c3f7e1);
+    border: 2px solid #28a745;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(40, 167, 69, 0.5);
+    font-size: 1.2rem;
+    font-weight: bold;
+    position: relative;
+    overflow: hidden;
+    padding: 1rem 1.5rem;
+}
+
+/* Highlight numbers */
+.highlight {
+    display: inline-block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #3f4943;
+    text-shadow: 0 0 10px #28a745, 0 0 20px #5efc82;
+    animation: glow 1.5s infinite alternate, bounce 1.2s ease-in-out infinite;
+}
+
+/* Pop-in animation */
+@keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes glow { 0% { text-shadow:0 0 5px #28a745,0 0 10px #5efc82;} 100% {text-shadow:0 0 20px #28a745,0 0 40px #5efc82;} }
+@keyframes bounce {0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+
+/* Rockets */
+.rocket {
+    position: absolute;
+    bottom: 0;
+    width: 6px;
+    height: 12px;
+    background: linear-gradient(to top, #ff0, #f00);
+    border-radius: 50%;
+    animation: shoot 1.5s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.5s);
+    left: calc(10% + var(--i) * 15%);
+    z-index: 10;
+}
+.rocket::after {
+    content:'';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    width: 2px;
+    height: 20px;
+    background: linear-gradient(to top, rgba(255,255,0,0.7), transparent);
+    transform: translateX(-50%);
+}
+@keyframes shoot {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    50% { transform: translateY(-120px) scale(1.1); opacity: 1; }
+    100% { transform: translateY(-240px) scale(0.8); opacity: 0; }
+}
+
+/* Firework/confetti particles */
+.confetti {
+    position: absolute;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    background-color: hsl(calc(var(--i)*30), 90%, 60%);
+    animation: firework 1.5s ease-out infinite;
+    animation-delay: calc(var(--i) * 0.05s);
+}
+.confetti.center { left: 50%; }
+.confetti.left { left: 20%; }
+.confetti.right { left: 80%; }
+@keyframes firework {
+    0% { transform: translate(0,0) scale(1); opacity: 1; }
+    20% { transform: translate(calc(var(--i)*4px - 60px), calc(-1*var(--i)*8px)) scale(1.1); opacity:1; }
+    40% { transform: translate(calc(var(--i)*8px - 120px), calc(-1*var(--i)*20px)) scale(1.2); opacity:0.9; }
+    60% { transform: translate(calc(var(--i)*12px - 180px), calc(-1*var(--i)*35px)) scale(1); opacity:0.7; }
+    80% { transform: translate(calc(var(--i)*16px - 240px), calc(-1*var(--i)*50px)) scale(0.8); opacity:0.5; }
+    100% { transform: translate(calc(var(--i)*20px - 300px), calc(-1*var(--i)*70px)) scale(0.5); opacity:0; }
+}
+
+/* Explosion sparks */
+.explosion {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    background-color: hsl(calc(var(--i)*40), 100%, 60%);
+    animation: explode 1.5s ease-out infinite;
+    animation-delay: calc(var(--i)*0.05s);
+}
+.explosion.center { left: 50%; top: 50%; }
+.explosion.left { left: 20%; top: 50%; }
+.explosion.right { left: 80%; top: 50%; }
+@keyframes explode {
+    0% { transform: translate(0,0) scale(1); opacity: 1; box-shadow: 0 0 2px #fff,0 0 4px #ff0,0 0 6px #f0f; }
+    25% { transform: translate(calc(var(--i)*2px - 30px), calc(-1*var(--i)*5px)) scale(1.2); opacity: 1; }
+    50% { transform: translate(calc(var(--i)*4px - 60px), calc(-1*var(--i)*15px)) scale(1.5); opacity: 0.9; }
+    75% { transform: translate(calc(var(--i)*6px - 90px), calc(-1*var(--i)*25px)) scale(1); opacity: 0.6; }
+    100% { transform: translate(calc(var(--i)*8px - 120px), calc(-1*var(--i)*50px)) scale(0.5); opacity: 0; }
+}
+
+/* Spark layers for realism */
+.spark-layer {
+    position:absolute;
+    width:50%;
+    height:100%;
+    top:0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.3) 2%, transparent 2%), radial-gradient(circle, rgba(255,223,0,0.3) 2%, transparent 2%), radial-gradient(circle, rgba(255,0,255,0.3) 2%, transparent 2%);
+    background-repeat: repeat;
+    background-size: 8px 8px, 10px 10px, 12px 12px;
+    animation: sparkLayer 1.5s linear infinite;
+}
+.spark-layer.layer-left { left: 0; }
+.spark-layer.layer-right { left: 50%; animation-delay:0.75s; }
+.spark-layer.layer1, .spark-layer.layer2, .spark-layer.layer3 { left:25%; width:50%; }
+@keyframes sparkLayer { 0% { transform: translateY(0) rotate(0deg); opacity:1; } 100% { transform: translateY(120px) rotate(360deg); opacity:0; } }
+
+
+/*########################*/
+
+/* Celebration title text */
+.celebrate-title {
+    font-size: 1.6rem;           /* bigger than normal */
+    font-weight: 800;            /* bold and heavy */
+    color: #155724;              /* deep success green */
+    text-shadow: 0 0 8px #28a745, 0 0 12px #5efc82; /* glowing effect */
+    margin-bottom: 10px;
+    animation: fadeInTitle 1s ease forwards;
+}
+
+
+/* Fade + slide animation for title */
+@keyframes fadeInTitle {
+    0% { opacity: 0; transform: translateY(-10px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+
+/* No-match alert box */
+.no-match {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #856404; /* Bootstrap warning text */
+    background: linear-gradient(135deg, #fff3cd, #ffeeba);
+    border: 2px solid #ffeeba;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.4);
+    animation: fadeInSoft 1s ease forwards, gentlePulse 3s infinite ease-in-out;
+}
+
+/* Fade-in animation */
+@keyframes fadeInSoft {
+    0% { opacity: 0; transform: translateY(10px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Gentle breathing effect */
+@keyframes gentlePulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.02); opacity: 0.9; }
+}
+
+/* Error message style */
+.error {
+    color: #dc3545;              /* Bootstrap "danger" red */
+    font-weight: 600;            /* semi-bold for emphasis */
+    margin-top: 5px;
+    font-size: 0.95rem;
+    background: #f8d7da;         /* light red background */
+    border: 1px solid #f5c2c7;
+    padding: 6px 10px;
+    border-radius: 6px;
+    animation: fadeInError 0.6s ease;
+}
+
+/* Soft fade-in animation */
+@keyframes fadeInError {
+    0% { opacity: 0; transform: translateY(-5px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/*get better urdu layour*/
